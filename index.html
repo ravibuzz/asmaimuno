@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interativo de Asma - Nível Superior</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .quiz-option input:checked + label {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
+        }
+        .feedback-correct {
+            border-left: 4px solid #16a34a; /* green-600 */
+        }
+        .feedback-incorrect {
+            border-left: 4px solid #dc2626; /* red-600 */
+        }
+        .correct-answer-label {
+            background-color: #dcfce7 !important; /* green-100 */
+            border-color: #22c55e !important; /* green-500 */
+            color: #15803d; /* green-800 */
+        }
+        .incorrect-answer-label {
+            background-color: #fee2e2 !important; /* red-100 */
+            border-color: #ef4444 !important; /* red-500 */
+            color: #b91c1c; /* red-800 */
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+        <header class="text-center mb-8 md:mb-12">
+            <h1 class="text-3xl md:text-5xl font-bold text-blue-800">Quiz Interativo de Asma</h1>
+            <p class="text-md md:text-lg text-gray-600 mt-2">Teste seus conhecimentos sobre os aspectos imunológicos e clínicos da asma.</p>
+        </header>
+
+        <main id="quiz-container" class="space-y-10">
+            <!-- As questões serão inseridas aqui via JavaScript -->
+        </main>
+
+        <footer class="text-center mt-12 text-gray-500 text-sm">
+            <p>Desenvolvido para estudo aprofundado em Medicina.</p>
+        </footer>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                subtheme: "Aspectos Imunológicos Fundamentais da Asma",
+                questions: [
+                    {
+                        question: "1. Um paciente com asma alérgica clássica apresenta um perfil imunológico predominantemente Th2. Qual das seguintes combinações de citocinas e suas respectivas funções representa com maior precisão a cascata inflamatória mediada por linfócitos T CD4+ neste fenótipo?",
+                        options: {
+                            a: "IL-4 para recrutamento de eosinófilos; IL-5 para produção de muco; IL-13 para estímulo do subtipo Th2 e produção de IgE.",
+                            b: "IL-5 para recrutamento de eosinófilos; IL-13 para aumento da produção de muco; IL-4 para estímulo do subtipo Th2 e produção de IgE.",
+                            c: "IL-17 para recrutamento de neutrófilos; IL-4 para produção de muco; IL-5 para produção de IgE.",
+                            d: "IL-13 para estímulo de macrófagos M1; IL-5 para ativação de mastócitos; IL-4 para recrutamento de neutrófilos."
+                        },
+                        correctAnswer: "b",
+                        commentaries: {
+                            a: "Incorreto. A IL-4 não é a principal citocina para o recrutamento de eosinófilos; essa função é da IL-5. Além disso, a IL-13 é a principal responsável pelo aumento da produção de muco, não a IL-5.",
+                            b: "Correto. Esta combinação descreve precisamente as funções centrais das citocinas Th2: IL-5 recruta eosinófilos, IL-13 aumenta a produção de muco e a hiperreatividade, e IL-4 promove a diferenciação Th2 e a produção de IgE.",
+                            c: "Incorreto. A IL-17 é característica da via Th17 e recruta neutrófilos, não sendo predominante na asma alérgica clássica. A IL-5 recruta eosinófilos, não induz diretamente a produção de IgE.",
+                            d: "Incorreto. A IL-13 estimula macrófagos M2 (perfil anti-inflamatório/reparo), não M1. A IL-5 recruta eosinófilos, não ativa mastócitos diretamente (isso é feito pela IgE). E a IL-4 não recruta neutrófilos."
+                        }
+                    },
+                    {
+                        question: "2. A marcha atópica descreve a progressão sequencial de manifestações alérgicas. Considerando sua base imunológica e manifestações clínicas, qual alternativa descreve mais acuradamente este fenômeno?",
+                        options: {
+                            a: "Inicia-se com rinite alérgica na infância, evoluindo para dermatite atópica e, posteriormente, asma, refletindo uma resposta imune tardia a alérgenos alimentares.",
+                            b: "É uma condição onde o sistema imune reage de forma insuficiente a substâncias nocivas, começando com asma e evoluindo para alergias alimentares e dermatite.",
+                            c: "Reflete uma predisposição genética em que as manifestações surgem tipicamente com dermatite atópica nos primeiros meses de vida, podendo evoluir para alergias alimentares, rinite e asma.",
+                            d: "Consiste na tríade alérgica (asma, rinite, dermatite) manifestando-se simultaneamente na puberdade, como resultado de uma resposta imune do tipo Th1."
+                        },
+                        correctAnswer: "c",
+                        commentaries: {
+                            a: "Incorreto. A sequência clássica geralmente começa com dermatite atópica, e não rinite alérgica. A evolução reflete uma maturação da resposta imune, não uma resposta tardia a alérgenos alimentares.",
+                            b: "Incorreto. A resposta imune na atopia é exagerada (hipersensibilidade), não insuficiente. A sequência também está invertida.",
+                            c: "Correto. Esta é a descrição clássica da marcha atópica: uma progressão de manifestações alérgicas baseada em predisposição genética, começando tipicamente com dermatite atópica na primeira infância.",
+                            d: "Incorreto. As manifestações não surgem simultaneamente e o início é na infância, não na puberdade. Além disso, a resposta imune associada é do tipo Th2, não Th1."
+                        }
+                    },
+                    {
+                        question: "3. Embora a asma seja predominantemente associada a um perfil Th2, existem outros perfis inflamatórios que não respondem adequadamente aos tratamentos convencionais. Qual das alternativas abaixo descreve corretamente um desses perfis?",
+                        options: {
+                            a: "Asma de perfil Th1 e Th17, geralmente associada a alérgenos como pólen, que responde bem a anti-histamínicos.",
+                            b: "Asma de perfil Th1 e Th17, associada a poluentes, que tende a ter boa resposta a tratamentos com corticoides.",
+                            c: "Asma de perfil Th1 e Th17, associada a poluentes, que não responde tão adequadamente aos tratamentos direcionados à hipersensibilidade do tipo Th2.",
+                            d: "Asma de perfil paucigranulocítico, associada a uma forte inflamação eosinofílica e alta produção de IgE."
+                        },
+                        correctAnswer: "c",
+                        commentaries: {
+                            a: "Incorreto. A asma Th1/Th17 está mais associada a poluentes do que a alérgenos clássicos e responde mal a tratamentos como anti-histamínicos.",
+                            b: "Incorreto. Uma característica marcante da asma Th1/Th17 (neutrofílica) é a sua relativa resistência aos corticosteroides, o tratamento padrão para a asma Th2.",
+                            c: "Correto. Este perfil, frequentemente chamado de asma não-T2, é desencadeado por fatores como poluentes, e sua via inflamatória (neutrofílica) faz com que responda mal aos tratamentos focados na via Th2/eosinofílica.",
+                            d: "Incorreto. A asma paucigranulocítica é caracterizada pela baixa contagem de granulócitos (eosinófilos e neutrófilos), ou seja, pouca inflamação celular, contrastando com a descrição."
+                        }
+                    },
+                     {
+                        question: "4. A atopia é um fator de risco central para o desenvolvimento de asma. Qual é a definição mais precisa de atopia?",
+                        options: {
+                            a: "É a manifestação clínica de doenças alérgicas, como asma e rinite, que se desenvolvem exclusivamente na infância.",
+                            b: "É a predisposição genética para desenvolver doenças alérgicas, incluindo dermatite atópica, rinite, asma e alergias alimentares.",
+                            c: "É uma resposta imunológica exagerada a qualquer substância inofensiva, mediada exclusivamente por linfócitos Th1.",
+                            d: "É a condição em que um indivíduo apresenta níveis elevados de eosinófilos no sangue, sem necessariamente ter sintomas clínicos."
+                        },
+                        correctAnswer: "b",
+                        commentaries: {
+                            a: "Incorreto. Atopia é a predisposição, não a manifestação clínica em si. Além disso, as doenças atópicas podem se manifestar ou persistir na vida adulta.",
+                            b: "Correto. Esta é a definição precisa de atopia: uma tendência hereditária (genética) a produzir anticorpos IgE em resposta a pequenas quantidades de alérgenos comuns.",
+                            c: "Incorreto. A resposta é mediada predominantemente por linfócitos Th2 e IgE, não Th1.",
+                            d: "Incorreto. Isso descreve a eosinofilia, que é um achado comum na atopia, mas não a sua definição. A atopia é a predisposição subjacente."
+                        }
+                    },
+                    {
+                        question: "5. O perfil de resposta Th2 é característico da asma alérgica, mas também está associado a outras respostas imunológicas. Além da alergia, para qual outro fim o perfil Th2 é direcionado?",
+                        options: {
+                            a: "Defesa contra infecções virais e bactérias intracelulares.",
+                            b: "Resposta contra helmintos e processos anti-inflamatórios.",
+                            c: "Ativação de macrófagos M1 e inflamação neutrofílica.",
+                            d: "Respostas autoimunes e citotoxicidade celular direta."
+                        },
+                        correctAnswer: "b",
+                        commentaries: {
+                            a: "Incorreto. A defesa contra vírus e bactérias intracelulares é a função clássica da resposta Th1.",
+                            b: "Correto. O sistema imune evoluiu a resposta Th2 primariamente para a defesa contra parasitas extracelulares, como os helmintos. Suas citocinas também participam da resolução da inflamação e reparo tecidual.",
+                            c: "Incorreto. A ativação de macrófagos M1 (pró-inflamatórios) e a inflamação neutrofílica são mediadas pelas vias Th1 e Th17, respectivamente.",
+                            d: "Incorreto. Respostas autoimunes e citotoxicidade são mais associadas às vias Th1 e linfócitos T CD8+."
+                        }
+                    }
+                ]
+            },
+            {
+                subtheme: "Análise de Casos Clínicos e Diagnóstico Diferencial",
+                questions: [
+                   {
+                        question: "6. No caso da paciente Maria (Situação 1), diversos achados corroboram para o diagnóstico de asma tipo 2 alérgica. Qual dos exames complementares é o mais específico para confirmar a sensibilização a alérgenos ambientais e o mecanismo de hipersensibilidade imediata?",
+                        options: {
+                            a: "A espirometria com VEF1 de 65% do previsto.",
+                            b: "O teste cutâneo positivo para ácaros e pólen.",
+                            c: "O hemograma com eosinofilia periférica de 7%.",
+                            d: "A melhora significativa do VEF1 após uso de broncodilatador."
+                        },
+                        correctAnswer: "b",
+                        commentaries: {
+                            a: "Incorreto. A espirometria confirma a obstrução do fluxo aéreo, mas não especifica sua causa alérgica.",
+                            b: "Correto. O teste cutâneo (prick test) detecta a presença de IgE específica para determinados alérgenos na pele, confirmando a sensibilização do indivíduo e a base para a hipersensibilidade do tipo I (imediata), que é o pilar da asma alérgica.",
+                            c: "Incorreto. A eosinofilia sugere uma inflamação do tipo 2, mas não diferencia entre a forma alérgica e a não alérgica.",
+                            d: "Incorreto. A melhora do VEF1 (prova broncodilatadora positiva) confirma a reversibilidade da obstrução, uma característica da asma, mas não sua etiologia alérgica."
+                        }
+                    },
+                    {
+                        question: "7. João (Situação 2) apresenta um quadro de asma com resposta parcial a corticosteroides. Qual achado nos seus exames complementares é o principal indicador de um endótipo associado à resistência a essa classe de medicamentos?",
+                        options: {
+                            a: "O VEF1 de 55% do previsto na espirometria.",
+                            b: "A ausência de melhora significativa após o uso de broncodilatador.",
+                            c: "O espessamento das paredes brônquicas na tomografia de tórax.",
+                            d: "A neutrofilia significativa no escarro (40%)."
+                        },
+                        correctAnswer: "d",
+                        commentaries: {
+                            a: "Incorreto. O VEF1 baixo indica gravidade da obstrução, mas não a causa da resistência ao tratamento.",
+                            b: "Incorreto. A ausência de reversibilidade pode indicar remodelamento grave ou um componente de DPOC, mas não é o indicador mais direto de resistência ao corticoide.",
+                            c: "Incorreto. O espessamento das paredes é um sinal de remodelamento crônico, presente em várias formas de asma grave, não sendo específico para a corticorresistência.",
+                            d: "Correto. A inflamação neutrofílica (indicada pela alta contagem de neutrófilos no escarro) é a marca registrada da asma não-T2 (Th1/Th17), um endótipo classicamente associado à má resposta aos corticosteroides.",
+                        }
+                    },
+                    {
+                        question: "8. Ao comparar os casos de Maria e João, uma diferença fundamental para a distinção entre asma T2-high (alérgica) e não-T2 (neutrofílica) reside nos biomarcadores séricos e celulares. Qual das seguintes comparações ilustra essa diferença?",
+                        options: {
+                            a: "Maria apresenta VEF1 baixo com reversibilidade, enquanto João apresenta VEF1 baixo sem reversibilidade.",
+                            b: "Maria apresenta eosinofilia e IgE elevada, enquanto João apresenta níveis normais de ambos e neutrofilia no escarro.",
+                            c: "Maria tem histórico familiar de asma, enquanto João tem histórico de tabagismo.",
+                            d: "Os sintomas de Maria são desencadeados por alérgenos, enquanto os de João pioram com infecções."
+                        },
+                        correctAnswer: "b",
+                        commentaries: {
+                            a: "Incorreto. Embora essa diferença funcional exista nos casos, a distinção fundamental entre os endótipos T2 e não-T2 é imunológica, baseada nos biomarcadores.",
+                            b: "Correto. Esta alternativa aponta diretamente para os biomarcadores que definem os endótipos: a asma T2 de Maria é caracterizada por marcadores como IgE elevada e eosinofilia, enquanto a asma não-T2 de João é marcada pela ausência destes e pela presença de neutrofilia.",
+                            c: "Incorreto. Fatores de risco como histórico familiar e tabagismo são importantes, mas não são os biomarcadores que definem a via inflamatória.",
+                            d: "Incorreto. Os gatilhos dos sintomas são características fenotípicas importantes, mas a base da classificação em endótipos é a assinatura celular e molecular (biomarcadores)."
+                        }
+                    },
+                    {
+                        question: "9. No tratamento proposto para Maria, indica-se o uso de corticosteroide inalatório (ICS), broncodilatador de ação prolongada (LABA) e anti-histamínico. Por que o anti-histamínico, embora útil para a rinite, não é suficiente para controlar seus sintomas de asma?",
+                        options: {
+                            a: "Porque a asma de Maria é predominantemente neutrofílica, e a histamina não participa dessa via.",
+                            b: "Porque a histamina só atua na fase tardia da resposta alérgica, que não é o principal componente da asma.",
+                            c: "Porque a asma envolve outros mediadores inflamatórios além da histamina, como leucotrienos e prostaglandinas, que causam broncoconstrição e produção de muco.",
+                            d: "Porque os receptores de histamina nos brônquios de Maria são geneticamente resistentes à ação dos anti-histamínicos."
+                        },
+                        correctAnswer: "c",
+                        commentaries: {
+                            a: "Incorreto. A asma de Maria é eosinofílica/alérgica, e a histamina participa da fase inicial, mas não é o único mediador.",
+                            b: "Incorreto. A histamina é um mediador chave da fase imediata (precoce) da resposta alérgica, não da tardia.",
+                            c: "Correto. A fisiopatologia da asma é complexa. A degranulação dos mastócitos libera histamina, mas também sintetiza leucotrienos (bronconstritores potentes) e prostaglandinas. Os anti-histamínicos bloqueiam apenas um desses mediadores, sendo insuficientes para controlar toda a cascata inflamatória e o broncoespasmo.",
+                            d: "Incorreto. Não há evidências para supor uma resistência genética. A insuficiência do tratamento se deve à multiplicidade de mediadores envolvidos na asma."
+                        }
+                    },
+                    {
+                        question: "10. O diagnóstico de João como asma tipo Th17 (neutrofílica) implica uma via imunológica distinta da de Maria. Qual é o mecanismo central nesse tipo de asma?",
+                        options: {
+                            a: "Ativação de linfócitos Th2 que liberam IL-5, recrutando eosinófilos para as vias aéreas.",
+                            b: "Produção de IgE por linfócitos B, que sensibiliza mastócitos e causa degranulação.",
+                            c: "Ativação de células Th17 que produzem citocinas como IL-17 e IL-22, promovendo o recrutamento de neutrófilos.",
+                            d: "Disfunção de neurônios parassimpáticos que liberam excesso de acetilcolina, causando hiperresponsividade brônquica."
+                        },
+                        correctAnswer: "c",
+                        commentaries: {
+                            a: "Incorreto. Este é o mecanismo da asma T2 eosinofílica, como a de Maria.",
+                            b: "Incorreto. Este é o mecanismo da asma T2 alérgica, como a de Maria.",
+                            c: "Correto. Esta é a definição da via imunológica da asma neutrofílica. A IL-17, produzida pelas células Th17, é uma potente quimiocina para neutrófilos, que são as principais células efetoras nesse endótipo.",
+                            d: "Incorreto. Este mecanismo está mais associado à asma não-T2 paucigranulocítica, que tem baixa inflamação celular, mas alta disfunção do músculo liso e vias neurais."
+                        }
+                    }
+                ]
+            },
+            // The other subthemes and questions follow the same structure...
+            {
+                subtheme: "Fisiopatologia, Histopatologia e Remodelamento Brônquico",
+                questions: [
+                    {
+                        question: "11. O remodelamento das vias aéreas é uma característica patológica da asma crônica. Qual dos seguintes processos histopatológicos é mais proeminente e característico da asma quando comparada à DPOC?",
+                        options: {
+                            a: "Destruição alveolar e fibrose peribrônquica acentuada.",
+                            b: "Inflamação crônica com predomínio de neutrófilos e macrófagos.",
+                            c: "Espessamento significativo da membrana basal por depósito de colágeno e hipertrofia/hiperplasia acentuada do músculo liso.",
+                            d: "Espessamento mínimo da membrana basal e hipertrofia leve do músculo liso."
+                        },
+                        correctAnswer: "c",
+                        commentaries: {
+                            a: "Incorreto. A destruição alveolar (enfisema) é a marca registrada da DPOC, não da asma.",
+                            b: "Incorreto. A inflamação com predomínio de neutrófilos e macrófagos é mais característica da DPOC.",
+                            c: "Correto. O documento destaca que o espessamento da membrana basal por deposição de colágeno subepitelial e a hipertrofia/hiperplasia do músculo liso são muito mais acentuados na asma do que na DPOC, sendo achados histopatológicos distintivos.",
+                            d: "Incorreto. Na asma crônica e grave, essas alterações são acentuadas, não mínimas ou leves."
+                        }
+                    },
+                    {
+                        question: "12. A hiperreatividade brônquica na asma é um fenômeno central que leva aos sintomas. Qual das alternativas abaixo descreve corretamente os componentes desse fenômeno?",
+                        options: {
+                            a: "Aumento da produção de muco e broncoconstrição, resultantes da inflamação das vias aéreas.",
+                            b: "Destruição do parênquima alveolar, levando ao aprisionamento de ar.",
+                            c: "Redução da deposição de colágeno na membrana basal, tornando os brônquios mais reativos.",
+                            d: "Infiltração exclusiva de neutrófilos, que liberam enzimas para contrair o músculo liso."
+                        },
+                        correctAnswer: "a",
+                        commentaries: {
+                            a: "Correto. A hiperreatividade brônquica se manifesta como uma resposta exagerada a diversos estímulos, resultando em broncoconstrição (contração do músculo liso) e hipersecreção de muco, que juntos obstruem as vias aéreas.",
+                            b: "Incorreto. A destruição do parênquima alveolar é característica da DPOC (enfisema).",
+                            c: "Incorreto. Ocorre o aumento, e não a redução, da deposição de colágeno, o que contribui para o remodelamento e a rigidez da via aérea.",
+                            d: "Incorreto. A inflamação na asma clássica não é exclusiva de neutrófilos (é predominantemente eosinofílica) e a contração do músculo liso é mediada por substâncias como leucotrienos e acetilcolina, não diretamente por enzimas de neutrófilos."
+                        }
+                    },
+                     {
+                        question: "13. Na fisiopatologia da asma, observa-se um corte transversal do brônquio que evidencia múltiplas alterações. Qual das seguintes características NÃO é tipicamente encontrada nesse contexto?",
+                        options: {
+                            a: "Hiperplasia das células caliciformes e aumento da produção de muco.",
+                            b: "Hipertrofia e constrição do músculo liso.",
+                            c: "Preservação da arquitetura do parênquima alveolar.",
+                            d: "Destruição alveolar significativa (enfisema)."
+                        },
+                        correctAnswer: "d",
+                        commentaries: {
+                            a: "Incorreto. Esta é uma característica clássica da asma, levando à formação de tampões mucosos.",
+                            b: "Incorreto. Esta é uma das principais causas da broncoconstrição e do remodelamento na asma.",
+                            c: "Incorreto. O documento explicitamente diferencia a asma da DPOC afirmando que na asma o parênquima alveolar está preservado. Portanto, esta é uma característica encontrada (ou seja, a ausência de destruição).",
+                            d: "Correto. A destruição alveolar significativa, ou enfisema, é a característica patológica da DPOC e NÃO é tipicamente encontrada na asma pura."
+                        }
+                    },
+                    {
+                        question: "14. A inflamação é um pilar na definição da asma. Qual tipo de célula inflamatória é classicamente predominante na asma alérgica (T2-high) e qual é na DPOC?",
+                        options: {
+                            a: "Asma: Neutrófilos; DPOC: Eosinófilos.",
+                            b: "Asma: Mastócitos; DPOC: Linfócitos Th17.",
+                            c: "Asma: Eosinófilos; DPOC: Neutrófilos e macrófagos.",
+                            d: "Asma: Macrófagos M2; DPOC: Macrófagos M1 e Mastócitos."
+                        },
+                        correctAnswer: "c",
+                        commentaries: {
+                            a: "Incorreto. A associação está invertida.",
+                            b: "Incorreto. Embora mastócitos sejam importantes na asma e Th17 na DPOC, a alternativa 'c' descreve os infiltrados celulares predominantes de forma mais completa e precisa.",
+                            c: "Correto. O documento estabelece claramente essa distinção: a asma T2 é marcada pela inflamação eosinofílica, enquanto a DPOC é caracterizada por uma inflamação crônica com predomínio de neutrófilos e macrófagos.",
+                            d: "Incorreto. Embora macrófagos M2 estejam presentes na asma T2 e M1 na DPOC, a alternativa 'c' é mais precisa ao citar as principais células granulocíticas que diferenciam as duas doenças."
+                        }
+                    },
+                    {
+                        question: "15. A obstrução das vias aéreas na asma é definida como 'reversível ou parcialmente reversível'. O que isso significa na prática clínica e funcional?",
+                        options: {
+                            a: "Que a obstrução desaparece permanentemente após a primeira crise, não retornando.",
+                            b: "Que a função pulmonar, medida por parâmetros como o VEF1, melhora significativamente após a administração de um broncodilatador.",
+                            c: "Que o remodelamento brônquico pode ser completamente revertido com o uso de corticosteroides.",
+                            d: "Que a obstrução é causada apenas por muco, que pode ser expelido completamente com a tosse."
+                        },
+                        correctAnswer: "b",
+                        commentaries: {
+                            a: "Incorreto. A asma é uma doença crônica, e as crises são recorrentes. A reversibilidade se refere à melhora da obstrução em um dado momento, não à cura da doença.",
+                            b: "Correto. A reversibilidade é demonstrada objetivamente através da espirometria, onde a administração de um broncodilatador de curta ação (como salbutamol) causa um aumento significativo no VEF1 (geralmente >12% e 200 ml), indicando que a broncoconstrição foi revertida.",
+                            c: "Incorreto. O remodelamento brônquico (alterações estruturais) é em grande parte irreversível, sendo uma das razões pelas quais a obstrução pode ser apenas 'parcialmente reversível' em casos de longa data.",
+                            d: "Incorreto. A obstrução é multifatorial, envolvendo broncoconstrição, edema da parede brônquica e hipersecreção de muco."
+                        }
+                    }
+                ]
+            },
+            {
+                subtheme: "Endótipos da Asma (T2 e Não-T2)",
+                questions: [
+                    {
+                        question: "16. A asma do tipo T2 (ou T2-high) pode ser subdividida em alérgica e não alérgica. Qual é a principal diferença imunológica entre essas duas formas?",
+                        options: {
+                            a: "A forma alérgica é mediada por mastócitos e IgE, enquanto a não alérgica é ativada por ILC2s sem a participação central de IgE.",
+                            b: "A forma alérgica envolve eosinófilos, enquanto a não alérgica envolve neutrófilos.",
+                            c: "A forma alérgica é desencadeada por poluentes, e a não alérgica, por alérgenos.",
+                            d: "A forma alérgica utiliza a via Th2, enquanto a não alérgica utiliza a via Th1/Th17."
+                        },
+                        correctAnswer: "a",
+                        commentaries: {
+                            a: "Correto. Ambas são T2 e eosinofílicas, mas o gatilho inicial difere. A alérgica depende da via adaptativa clássica (Th2, IgE, mastócitos). A não alérgica depende da via imune inata, onde as Células Linfoides Inatas do tipo 2 (ILC2s) são ativadas por alarminas e produzem citocinas T2, sem necessidade de sensibilização por IgE.",
+                            b: "Incorreto. Ambas as formas de asma T2 envolvem eosinófilos. A inflamação neutrofílica é característica da asma não-T2.",
+                            c: "Incorreto. A associação de gatilhos está invertida. Alérgenos desencadeiam a forma alérgica.",
+                            d: "Incorreto. Ambas as formas de asma T2 utilizam a via Th2 (ou análoga, via ILC2). A via Th1/Th17 é da asma não-T2."
+                        }
+                    },
+                    {
+                        question: "17. Na asma não-T2 neutrofílica, a cascata inflamatória é iniciada e mantida por um conjunto diferente de células e citocinas. Qual é a sequência correta de eventos nesse endótipo?",
+                        options: {
+                            a: "Células epiteliais liberam IL-4 e IL-13 -> ILC2 são ativadas -> eosinófilos são recrutados.",
+                            b: "Células epiteliais liberam TSLP e IL-33 -> APCs ativam Th2 -> linfócitos B produzem IgE.",
+                            c: "Células epiteliais liberam IL-1β e IL-23 -> ILC3 e Th17 são ativadas -> IL-17 recruta neutrófilos.",
+                            d: "Neurônios liberam acetilcolina -> receptores muscarínicos são hiperestimulados -> ocorre hiperplasia do músculo liso sem inflamação."
+                        },
+                        correctAnswer: "c",
+                        commentaries: {
+                            a: "Incorreto. Esta sequência descreve a asma T2 não alérgica (mediada por ILC2).",
+                            b: "Incorreto. Esta sequência descreve a asma T2 alérgica clássica.",
+                            c: "Correto. Esta é a cascata da asma não-T2 neutrofílica: estímulos como poluentes levam as células epiteliais a liberar IL-1β e IL-23, que ativam a via ILC3/Th17, culminando na produção de IL-17, uma potente quimiocina para neutrófilos.",
+                            d: "Incorreto. Esta sequência descreve a asma não-T2 paucigranulocítica."
+                        }
+                    },
+                    {
+                        question: "18. O endótipo paucigranulocítico é considerado não-T2 e se distingue por uma baixa contagem de células inflamatórias no escarro. Qual mecanismo fisiopatológico é central para a obstrução do fluxo aéreo neste subtipo?",
+                        options: {
+                            a: "Intensa infiltração de eosinófilos e neutrófilos, causando dano tecidual.",
+                            b: "Produção massiva de IgE, levando à degranulação de mastócitos e broncoespasmo.",
+                            c: "Disfunção neuroendócrina e epitelial, com aumento de receptores muscarínicos e hiperplasia do músculo liso mediada por fatores de crescimento.",
+                            d: "Ativação de macrófagos M2 que secretam metaloproteinases, causando fibrose extensa."
+                        },
+                        correctAnswer: "c",
+                        commentaries: {
+                            a: "Incorreto. 'Paucigranulocítico' significa justamente 'poucos granulócitos', então não há infiltração intensa dessas células.",
+                            b: "Incorreto. Este é o mecanismo da asma T2 alérgica.",
+                            c: "Correto. Neste endótipo, a obstrução não é primariamente inflamatória, mas sim estrutural e funcional. Ocorre remodelamento (hiperplasia do músculo liso) e uma hiperresponsividade aumentada à acetilcolina devido a alterações nos receptores, levando à broncoconstrição.",
+                            d: "Incorreto. A ativação de macrófagos M2 é mais associada à via T2."
+                        }
+                    },
+                     {
+                        question: "19. A figura 'Alterações teciduais asma' (página 9) ilustra diferentes fenótipos inflamatórios. A 'Asma granulocítica mista' é descrita como um quadro complexo e grave. Com base na imagem e nas descrições, qual é a característica celular definidora deste fenótipo?",
+                        options: {
+                            a: "Ausência de eosinófilos e neutrófilos, com predomínio de miofibroblastos.",
+                            b: "Aumento apenas de eosinófilos, com níveis elevados de IgE e ativação Th2.",
+                            c: "Aumento concomitante de eosinófilos e neutrófilos, geralmente associado a poluentes e infecções.",
+                            d: "Aumento exclusivo de neutrófilos, guiado por uma resposta Th1/Th17."
+                        },
+                        correctAnswer: "c",
+                        commentaries: {
+                            a: "Incorreto. Isso descreveria a asma paucigranulocítica.",
+                            b: "Incorreto. Isso descreveria a asma T2 eosinofílica (alérgica).",
+                            c: "Correto. O termo 'mista' refere-se à presença de ambos os tipos de granulócitos (eosinófilos da via T2 e neutrófilos da via não-T2), o que representa uma inflamação mais complexa e frequentemente mais grave.",
+                            d: "Incorreto. Isso descreveria a asma não-T2 (neutrofílica)."
+                        }
+                    },
+                    {
+                        question: "20. A classificação da asma em endótipos T2 e não-T2 tem implicações diretas no tratamento. Qual das seguintes afirmações sobre a resposta terapêutica é a mais correta?",
+                        options: {
+                            a: "A asma não-T2 neutrofílica geralmente responde bem aos corticosteroides inalatórios.",
+                            b: "A asma T2 alérgica responde mal a terapias anti-IgE como o omalizumabe.",
+                            c: "A asma não-T2 paucigranulocítica pode ser tratada com termoplastia brônquica para reduzir a massa de músculo liso.",
+                            d: "A asma T2 eosinofílica não alérgica não se beneficia de terapias que bloqueiam a via da IL-5."
+                        },
+                        correctAnswer: "c",
+                        commentaries: {
+                            a: "Incorreto. Pelo contrário, a asma não-T2 neutrofílica é classicamente corticorresistente.",
+                            b: "Incorreto. A asma T2 alérgica, por ser mediada por IgE, é a principal indicação para terapias anti-IgE.",
+                            c: "Correto. Como a asma paucigranulocítica tem um componente importante de hipertrofia do músculo liso, a termoplastia brônquica, que utiliza calor para reduzir essa massa muscular, é uma opção terapêutica para casos graves e refratários.",
+                            d: "Incorreto. A asma T2 eosinofílica, mesmo a não alérgica, é dependente de IL-5 para o recrutamento e sobrevivência dos eosinófilos. Portanto, terapias anti-IL-5 (como mepolizumabe) são muito eficazes."
+                        }
+                    }
+                ]
+            },
+            {
+                subtheme: "Mecanismos da Asma Alérgica e Papel dos Mediadores",
+                questions: [
+                   {
+                        question: "21. A resposta alérgica na asma se desenvolve em fases. Na fase de sensibilização primária, qual é o evento celular crucial que prepara o indivíduo para uma futura reação alérgica?",
+                        options: {
+                            a: "A degranulação imediata e intensa de mastócitos no primeiro contato com o alérgeno.",
+                            b: "A diferenciação de linfócitos T CD4+ em perfil Th2 e a subsequente produção de IgE que se liga aos mastócitos.",
+                            c: "O recrutamento massivo de neutrófilos para as vias aéreas, causando remodelamento tecidual.",
+                            d: "A liberação de histamina, prostaglandinas e leucotrienos, resultando em broncoconstrição imediata."
+                        },
+                        correctAnswer: "b",
+                        commentaries: {
+                            a: "Incorreto. A degranulação dos mastócitos ocorre no segundo contato (fase efetora), não no primeiro.",
+                            b: "Correto. A sensibilização é o processo que ocorre no primeiro contato, onde o sistema imune adaptativo 'aprende' a reconhecer o alérgeno. Isso envolve a apresentação do antígeno, a diferenciação de células Th2, e a produção de IgE específica, que então 'arma' os mastócitos.",
+                            c: "Incorreto. O recrutamento de neutrófilos não é característico da fase de sensibilização da asma alérgica.",
+                            d: "Incorreto. A liberação desses mediadores e a broncoconstrição são eventos da fase efetora, após a sensibilização."
+                        }
+                    },
+                    {
+                        question: "22. Durante a fase efetora (segundo contato) na asma alérgica, a degranulação dos mastócitos libera mediadores pré-formados e recém-sintetizados. Qual dos mediadores abaixo é primariamente responsável pela broncoconstrição?",
+                        options: {
+                            a: "Interleucina-5 (IL-5).",
+                            b: "Leucotrienos.",
+                            c: "Imunoglobulina E (IgE).",
+                            d: "Fator de necrose tumoral alfa (TNF-α)."
+                        },
+                        correctAnswer: "b",
+                        commentaries: {
+                            a: "Incorreto. A IL-5 é uma citocina responsável pelo recrutamento e ativação de eosinófilos, um processo mais associado à fase tardia da inflamação.",
+                            b: "Correto. Os leucotrienos (especialmente os cisteinil-leucotrienos) são mediadores lipídicos sintetizados 'de novo' após a ativação dos mastócitos e são broncoconstritores extremamente potentes, muito mais que a histamina.",
+                            c: "Incorreto. A IgE é o gatilho que ativa o mastócito ao se ligar ao alérgeno, mas não é o mediador que causa a broncoconstrição diretamente.",
+                            d: "Incorreto. O TNF-α é uma citocina pró-inflamatória, mas não é o principal mediador da broncoconstrição aguda na asma alérgica."
+                        }
+                    },
+                    {
+                        question: "23. A fase tardia da resposta alérgica, que pode ocorrer em pacientes com asma moderada a grave, é caracterizada pela persistência da inflamação. Qual mecanismo celular sustenta essa resposta prolongada?",
+                        options: {
+                            a: "Uma hipersensibilidade do tipo I, mediada pela contínua liberação de histamina por basófilos.",
+                            b: "Uma hipersensibilidade do tipo IV, mediada pela ativação constante de linfócitos Th2 de memória.",
+                            c: "A ativação de linfócitos Th17, que recrutam neutrófilos para limpar os debris celulares.",
+                            d: "A produção contínua de acetilcolina pelo sistema parassimpático, mantendo a contração do músculo liso."
+                        },
+                        correctAnswer: "b",
+                        commentaries: {
+                            a: "Incorreto. A hipersensibilidade do tipo I descreve a reação imediata (mediada por IgE). A fase tardia tem um caráter mais celular.",
+                            b: "Correto. A fase tardia é uma reação inflamatória celular que ocorre horas após a exposição. Ela é sustentada pela chegada de células recrutadas pela fase imediata, principalmente eosinófilos e linfócitos Th2 de memória, que se reativam no local e perpetuam a inflamação. Tecnicamente, tem características de hipersensibilidade tipo IV.",
+                            c: "Incorreto. A ativação de linfócitos Th17 e o recrutamento de neutrófilos são de outra via inflamatória (não-T2).",
+                            d: "Incorreto. Embora a acetilcolina contribua para o tônus brônquico, o mecanismo central da fase tardia é a inflamação celular persistente."
+                        }
+                    },
+                    {
+                        question: "24. O epitélio brônquico desempenha um papel ativo na iniciação da resposta alérgica. Ao entrar em contato com um alérgeno, ele libera citocinas conhecidas como 'alarminas'. Qual é a principal função dessas alarminas (TSLP, IL-25, IL-33)?",
+                        options: {
+                            a: "Causar diretamente a contração do músculo liso brônquico.",
+                            b: "Estimular células dendríticas (APCs) a induzir a diferenciação de linfócitos T em perfil Th2.",
+                            c: "Induzir a troca de classe de anticorpos nos linfócitos B para IgG.",
+                            d: "Ativar a via Th17 para recrutar neutrófilos e combater o alérgeno."
+                        },
+                        correctAnswer: "b",
+                        commentaries: {
+                            a: "Incorreto. Elas não são broncoconstritoras diretas.",
+                            b: "Correto. As alarminas são sinais de 'perigo' liberados pelo epitélio danificado. Elas agem sobre as células dendríticas e ILC2s, instruindo o sistema imune a montar uma resposta do tipo 2 (Th2), que é apropriada para parasitas, mas mal adaptativa para alérgenos.",
+                            c: "Incorreto. A troca de classe para IgG é tipicamente induzida por respostas Th1.",
+                            d: "Incorreto. A ativação da via Th17 é feita por outras citocinas, como IL-1β e IL-23."
+                        }
+                    },
+                    {
+                        question: "25. A figura da página 6 ilustra o ciclo imunológico da asma alérgica. Nela, a IL-4 e a IL-13, produzidas por células Th2, têm múltiplos efeitos. Qual das seguintes funções NÃO é diretamente atribuída a essas duas citocinas no esquema?",
+                        options: {
+                            a: "Estimular efeitos no músculo liso e aumentar a produção de muco.",
+                            b: "Induzir a troca de classe para IgE nos linfócitos B.",
+                            c: "Recrutar e garantir a sobrevivência de eosinófilos.",
+                            d: "Manter a polarização e o estímulo do próprio perfil Th2."
+                        },
+                        correctAnswer: "c",
+                        commentaries: {
+                            a: "Incorreto. A IL-13 tem um papel crucial na hiperplasia de células caliciformes (produção de muco) e na hiperresponsividade do músculo liso.",
+                            b: "Incorreto. A IL-4 é a citocina canônica que induz os linfócitos B a realizarem a troca de isótipo para IgE.",
+                            c: "Correto. De acordo com o esquema e o conhecimento canônico, a função de recrutamento, ativação e sobrevivência de eosinófilos é primariamente mediada pela IL-5.",
+                            d: "Incorreto. A IL-4 atua de forma autócrina para reforçar a diferenciação e manutenção do perfil Th2."
+                        }
+                    }
+                ]
+            },
+            {
+                subtheme: "Biomarcadores, Fenótipos Clínicos e Tratamentos Direcionados",
+                questions: [
+                    {
+                        question: "26. A fração de óxido nítrico exalado (FeNO) é um biomarcador não invasivo da inflamação das vias aéreas. A produção de óxido nítrico é estimulada por quais citocinas, tornando o FeNO um bom indicador da inflamação do tipo T2?",
+                        options: {
+                            a: "IL-17 e IL-22.",
+                            b: "IL-1β e IL-23.",
+                            c: "IL-4 e IL-13.",
+                            d: "TGF-β e EGF."
+                        },
+                        correctAnswer: "c",
+                        commentaries: {
+                            a: "Incorreto. Estas são citocinas da via Th17 (não-T2).",
+                            b: "Incorreto. Estas são citocinas que iniciam a via não-T2.",
+                            c: "Correto. As citocinas T2, IL-4 e IL-13, induzem a enzima óxido nítrico sintase induzível (iNOS) nas células epiteliais brônquicas, levando a um aumento da produção de óxido nítrico, que pode ser medido no ar exalado (FeNO).",
+                            d: "Incorreto. Estes são fatores de crescimento mais associados ao remodelamento do que à inflamação aguda T2."
+                        }
+                    },
+                    {
+                        question: "27. O Dupilumabe é uma terapia biológica eficaz para asma grave. Qual é o seu mecanismo de ação específico que lhe permite interferir em múltiplos aspectos da inflamação T2?",
+                        options: {
+                            a: "Bloqueia a IgE circulante, impedindo a sensibilização de mastócitos.",
+                            b: "Inibe a IL-5, bloqueando o recrutamento e a sobrevivência de eosinófilos.",
+                            c: "Bloqueia o receptor comum das citocinas IL-4 e IL-13.",
+                            d: "Inibe a ação da IL-17, reduzindo a inflamação neutrofílica."
+                        },
+                        correctAnswer: "c",
+                        commentaries: {
+                            a: "Incorreto. Este é o mecanismo do Omalizumabe.",
+                            b: "Incorreto. Este é o mecanismo do Mepolizumabe, Reslizumabe e Benralizumabe (que bloqueia o receptor de IL-5).",
+                            c: "Correto. O Dupilumabe é um anticorpo monoclonal que se liga à subunidade alfa do receptor de IL-4 (IL-4Rα), que é compartilhada pelos receptores de IL-4 e IL-13. Ao bloquear essa subunidade, ele inibe a sinalização de ambas as citocinas, tendo um efeito amplo na cascata inflamatória T2.",
+                            d: "Incorreto. Este seria o mecanismo de um anti-IL-17, usado na asma neutrofílica."
+                        }
+                    },
+                    {
+                        question: "28. O fenótipo de 'asma eosinofílica de início na idade adulta' apresenta características clínicas e laboratoriais distintas. Qual das seguintes descrições corresponde a este fenótipo?",
+                        options: {
+                            a: "Teste alérgico positivo, alta IgE e histórico de dermatite atópica desde a infância.",
+                            b: "Maior resistência a corticosteroides, forte relação com IL-5 e IL-13, e histórico de polipose nasal.",
+                            c: "Associação com tabagismo, inflamação neutrofílica e resposta ruim a broncodilatadores.",
+                            d: "Baixa inflamação celular, mas com remodelamento proeminente e hipertrofia da musculatura lisa."
+                        },
+                        correctAnswer: "b",
+                        commentaries: {
+                            a: "Incorreto. Esta descrição corresponde ao fenótipo de 'asma alérgica de início na infância'.",
+                            b: "Correto. A asma eosinofílica de início tardio (na idade adulta) frequentemente não é alérgica (IgE normal), está mais associada a comorbidades como rinossinusite crônica com pólipos nasais, e é fortemente dependente da via IL-5/IL-13, além de apresentar maior resistência aos corticoides.",
+                            c: "Incorreto. Esta descrição corresponde ao fenótipo 'associado ao tabagismo' (T2-Low).",
+                            d: "Incorreto. Esta descrição corresponde ao fenótipo 'paucigranulocítico'."
+                        }
+                    },
+                    {
+                        question: "29. A azitromicina, um macrolídeo, é sugerida como tratamento para a asma não-T2 neutrofílica, como no caso de João. Qual é a justificativa para o uso deste fármaco em um contexto não infeccioso?",
+                        options: {
+                            a: "Seu efeito broncodilatador direto, relaxando a musculatura lisa das vias aéreas.",
+                            b: "Sua capacidade de reduzir a produção de IgE pelos linfócitos B.",
+                            c: "Seu efeito imunomodulador, que ajuda a reduzir a inflamação neutrofílica.",
+                            d: "Sua ação como antagonista dos receptores de leucotrienos."
+                        },
+                        correctAnswer: "c",
+                        commentaries: {
+                            a: "Incorreto. Macrolídeos não são broncodilatadores.",
+                            b: "Incorreto. A redução da produção de IgE não é seu mecanismo principal, e seria irrelevante na asma não-T2, que não tem IgE elevada.",
+                            c: "Correto. Além de seu efeito antibiótico, os macrolídeos (em uso crônico e baixa dose) possuem propriedades anti-inflamatórias e imunomoduladoras, que incluem a inibição da função e do recrutamento de neutrófilos, sendo úteis em doenças com inflamação neutrofílica crônica.",
+                            d: "Incorreto. Este é o mecanismo de outra classe de fármacos, como o montelucaste."
+                        }
+                    },
+                    {
+                        question: "30. A periostina é um biomarcador que reflete a atividade da via Th2. Onde essa proteína é secretada e em resposta a quais estímulos?",
+                        options: {
+                            a: "É secretada por neutrófilos em resposta à IL-17.",
+                            b: "É secretada pelo epitélio e fibroblastos em resposta à IL-4 e IL-13.",
+                            c: "É secretada por mastócitos durante a degranulação em resposta a alérgenos.",
+                            d: "É secretada por macrófagos M1 em resposta à IL-1β."
+                        },
+                        correctAnswer: "b",
+                        commentaries: {
+                            a: "Incorreto. A IL-17 está ligada à via não-T2 (neutrofílica).",
+                            b: "Correto. A periostina é uma proteína da matriz extracelular envolvida no reparo e remodelamento tecidual. Sua expressão é fortemente induzida pela citocina T2 IL-13 em células estruturais como as epiteliais e os fibroblastos, tornando-a um bom biomarcador sérico da atividade inflamatória T2.",
+                            c: "Incorreto. Mastócitos liberam outros mediadores, mas não a periostina.",
+                            d: "Incorreto. Macrófagos M1 estão ligados à via Th1/não-T2."
+                        }
+                    }
+                ]
+            },
+            {
+                subtheme: "Genética da Asma e Medicina Personalizada",
+                questions: [
+                   {
+                        question: "31. Um adolescente com asma moderada apresenta sintomas persistentes apesar do uso regular de corticoide inalatório. Sua mãe também tem asma de difícil controle. Uma variante no gene *GLCCI1* é identificada. Qual é a implicação clínica mais direta dessa variante?",
+                        options: {
+                            a: "Aumento da suscetibilidade a crises de asma desencadeadas por alérgenos devido à maior produção de IgE.",
+                            b: "Menor resposta clínica aos corticosteroides inalatórios, explicando a refratariedade ao tratamento.",
+                            c: "Resposta inconsistente aos broncodilatadores de resgate (β2-agonistas).",
+                            d: "Risco aumentado de desenvolver remodelamento das vias aéreas e queda progressiva do VEF1."
+                        },
+                        correctAnswer: "b",
+                        commentaries: {
+                            a: "Incorreto. A produção de IgE está mais ligada a variantes nos genes IL-4/IL-13.",
+                            b: "Correto. O gene GLCCI1 (Glucocorticoid-Induced 1) está diretamente envolvido na via de sinalização dos glicocorticoides. Variantes nesse gene podem levar a uma menor sensibilidade ou resposta aos corticosteroides, explicando a falta de controle dos sintomas mesmo com o tratamento adequado.",
+                            c: "Incorreto. A resposta aos β2-agonistas está ligada a variantes no gene do receptor β2-adrenérgico (ADRB2).",
+                            d: "Incorreto. O remodelamento e a queda do VEF1 estão mais associados a variantes no gene ADAM33."
+                        }
+                    },
+                    {
+                        question: "32. A filagrina (FLG) é crucial para a integridade da barreira epitelial. Uma mutação neste gene está fortemente associada a qual sequência de eventos que culminam em asma?",
+                        options: {
+                            a: "Aumento da produção de muco -> infecções recorrentes -> inflamação neutrofílica -> asma não-T2.",
+                            b: "Comprometimento da barreira epitelial -> aumento da permeabilidade e sensibilização a alérgenos -> dermatite atópica -> marcha atópica -> asma T2 alérgica.",
+                            c: "Hipertrofia do músculo liso -> resposta exagerada a estímulos parassimpáticos -> asma paucigranulocítica.",
+                            d: "Menor resposta a β2-agonistas -> uso excessivo de medicação de resgate -> perda da função pulmonar -> asma grave."
+                        },
+                        correctAnswer: "b",
+                        commentaries: {
+                            a: "Incorreto. Mutações na filagrina estão classicamente ligadas à via atópica (T2), não à via neutrofílica (não-T2).",
+                            b: "Correto. A filagrina é essencial para a função de barreira da pele e das mucosas. Mutações de perda de função levam a uma barreira defeituosa, o que facilita a penetração de alérgenos e a sensibilização. Isso se manifesta primeiro como dermatite atópica e é um fator de risco fortíssimo para a progressão na marcha atópica para rinite e asma.",
+                            c: "Incorreto. Este mecanismo não está diretamente ligado à função da filagrina.",
+                            d: "Incorreto. A resposta aos β2-agonistas está ligada ao gene ADRB2."
+                        }
+                    },
+                    {
+                        question: "33. Um menino de 9 anos com asma persistente desde os 2 anos mostra uma queda progressiva no VEF1, apesar do tratamento. A investigação genética revela uma variante no gene *ADAM33*. Qual processo fisiopatológico está mais diretamente associado a este gene?",
+                        options: {
+                            a: "A regulação da produção de IgE e a diferenciação de linfócitos Th2.",
+                            b: "O metabolismo dos corticosteroides no epitélio brônquico.",
+                            c: "A estrutura e função do receptor β2-adrenérgico na musculatura lisa.",
+                            d: "O remodelamento das vias aéreas, incluindo espessamento da parede brônquica e perda de elasticidade."
+                        },
+                        correctAnswer: "d",
+                        commentaries: {
+                            a: "Incorreto. Esta função está associada aos genes IL-4/IL-13.",
+                            b: "Incorreto. Este processo está associado ao gene GLCCI1.",
+                            c: "Incorreto. Esta função está associada ao gene ADRB2.",
+                            d: "Correto. ADAM33 (A Disintegrin and Metalloproteinase domain 33) é um dos primeiros e mais estudados genes de suscetibilidade à asma. Suas variantes estão fortemente associadas a alterações estruturais na via aérea, como proliferação de músculo liso e fibroblastos, levando ao remodelamento e a uma perda acelerada da função pulmonar."
+                        }
+                    },
+                    {
+                        question: "34. Variantes nos genes *ORMDL3/GSDMB* são conhecidas por aumentar a suscetibilidade à asma infantil. Como essas variantes interagem com fatores ambientais para manifestar a doença?",
+                        options: {
+                            a: "Elas diminuem a eficácia dos broncodilatadores, tornando as crises mais graves quando expostas à poluição.",
+                            b: "Elas interagem com infecções virais precoces (como bronquiolite), potencializando o risco de desenvolvimento de chiado recorrente e asma.",
+                            c: "Elas causam uma degradação da barreira da pele, facilitando a entrada de alérgenos ambientais e iniciando a marcha atópica.",
+                            d: "Elas codificam receptores para corticosteroides, determinando a resposta ao tratamento desde o início da vida."
+                        },
+                        correctAnswer: "b",
+                        commentaries: {
+                            a: "Incorreto. Esta função está ligada ao gene ADRB2.",
+                            b: "Correto. Este é um exemplo clássico de interação gene-ambiente. O locus 17q21, que contém os genes ORMDL3 e GSDMB, é o mais fortemente associado à asma de início na infância, e seu efeito é particularmente pronunciado em crianças que tiveram infecções respiratórias virais graves no início da vida.",
+                            c: "Incorreto. A degradação da barreira da pele está associada ao gene da filagrina (FLG).",
+                            d: "Incorreto. A resposta aos corticosteroides está ligada ao gene GLCCI1."
+                        }
+                    },
+                    {
+                        question: "35. A farmacogenética da asma é exemplificada pela influência do gene *ADRB2*. Un paciente com uma variante específica neste gene relata que seu broncodilatador de resgate (β2-agonista) tem um efeito variável. Qual é a consequência direta dessa variação genética?",
+                        options: {
+                            a: "Causa uma inflamação eosinofílica refratária ao tratamento com corticosteroides.",
+                            b: "Leva a uma produção aumentada de leucotrienos, necessitando de terapia anti-leucotrieno.",
+                            c: "Altera a estrutura ou expressão do receptor β2-adrenérgico, resultando em eficácia inconsistente do medicamento.",
+                            d: "Aumenta o risco de sensibilização a alérgenos, mesmo com controle ambiental adequado."
+                        },
+                        correctAnswer: "c",
+                        commentaries: {
+                            a: "Incorreto. A resposta aos corticosteroides está ligada ao gene GLCCI1.",
+                            b: "Incorreto. Não há ligação direta entre ADRB2 e a via dos leucotrienos.",
+                            c: "Correto. O gene ADRB2 codifica o receptor β2-adrenérgico, o alvo dos medicamentos β2-agonistas. Polimorfismos (variantes) nesse gene podem alterar a afinidade do receptor pelo medicamento, sua taxa de dessensibilização ou sua expressão na superfície celular, levando a respostas clínicas diferentes entre os indivíduos.",
+                            d: "Incorreto. O risco de sensibilização está mais ligado a genes de barreira (FLG) e da via Th2 (IL-4/IL-13)."
+                        }
+                    }
+                ]
+            }
+        ];
+
+
+        const quizContainer = document.getElementById('quiz-container');
+
+        quizData.forEach((subthemeData, subthemeIndex) => {
+            // Create subtheme header
+            const subthemeHeader = document.createElement('h2');
+            subthemeHeader.className = 'text-2xl md:text-3xl font-bold text-blue-700 border-b-2 border-blue-200 pb-2';
+            subthemeHeader.textContent = subthemeData.subtheme;
+            quizContainer.appendChild(subthemeHeader);
+            
+            const questionsWrapper = document.createElement('div');
+            questionsWrapper.className = 'space-y-6';
+
+            subthemeData.questions.forEach((q, questionIndex) => {
+                const questionId = `q-${subthemeIndex}-${questionIndex}`;
+
+                const questionCard = document.createElement('div');
+                questionCard.className = 'bg-white p-6 rounded-lg shadow-md border border-gray-200';
+                
+                let optionsHTML = '';
+                for (const [key, value] of Object.entries(q.options)) {
+                    optionsHTML += `
+                        <div class="quiz-option">
+                            <input type="radio" id="${questionId}-${key}" name="${questionId}" value="${key}" class="hidden">
+                            <label for="${questionId}-${key}" class="block p-4 border-2 border-gray-300 rounded-md cursor-pointer hover:bg-blue-50 hover:border-blue-400 transition-all duration-200">
+                                <span class="font-bold mr-2">${key.toUpperCase()}.</span> ${value}
+                            </label>
+                        </div>
+                    `;
+                }
+                
+                let commentariesHTML = '';
+                 for (const [key, value] of Object.entries(q.commentaries)) {
+                    const isCorrect = key === q.correctAnswer;
+                    commentariesHTML += `
+                        <div class="p-4 rounded-md ${isCorrect ? 'bg-green-50 feedback-correct' : 'bg-red-50 feedback-incorrect'}">
+                           <p><span class="font-bold text-lg">${key.toUpperCase()}:</span> ${isCorrect ? '<span class="font-bold text-green-700">Correto.</span>' : '<span class="font-bold text-red-700">Incorreto.</span>'} ${value}</p>
+                        </div>
+                    `;
+                }
+
+                questionCard.innerHTML = `
+                    <p class="text-lg font-semibold mb-4">${q.question}</p>
+                    <div class="space-y-3" id="options-${questionId}">
+                        ${optionsHTML}
+                    </div>
+                    <button class="verify-btn mt-6 bg-blue-600 text-white font-bold py-2 px-6 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-200" data-question-id="${questionId}">
+                        Verificar
+                    </button>
+                    <div id="feedback-${questionId}" class="mt-6 space-y-3 hidden">
+                        <h4 class="text-xl font-bold">Comentários</h4>
+                        ${commentariesHTML}
+                    </div>
+                `;
+                questionsWrapper.appendChild(questionCard);
+            });
+            quizContainer.appendChild(questionsWrapper);
+        });
+        
+        quizContainer.addEventListener('click', function(event) {
+            if (event.target.classList.contains('verify-btn')) {
+                const button = event.target;
+                const questionId = button.dataset.questionId;
+                const selectedOption = document.querySelector(`input[name="${questionId}"]:checked`);
+                
+                if (!selectedOption) {
+                    alert('Por favor, selecione uma alternativa.');
+                    return;
+                }
+
+                const [, subthemeIndex, questionIndex] = questionId.split('-');
+                const questionData = quizData[subthemeIndex].questions[questionIndex];
+                
+                const feedbackDiv = document.getElementById(`feedback-${questionId}`);
+                feedbackDiv.classList.remove('hidden');
+
+                const optionsContainer = document.getElementById(`options-${questionId}`);
+                const labels = optionsContainer.querySelectorAll('label');
+
+                labels.forEach(label => {
+                    const input = document.getElementById(label.htmlFor);
+                    input.disabled = true; // Disable radio button
+                    label.classList.add('cursor-not-allowed', 'opacity-70');
+
+                    if (input.value === questionData.correctAnswer) {
+                        label.classList.add('correct-answer-label');
+                    } else if (input.value === selectedOption.value) {
+                         label.classList.add('incorrect-answer-label');
+                    }
+                });
+
+                button.disabled = true;
+                button.classList.add('bg-gray-400', 'cursor-not-allowed');
+                button.classList.remove('hover:bg-blue-700');
+            }
+        });
+    </script>
+
+</body>
+</html>
+
